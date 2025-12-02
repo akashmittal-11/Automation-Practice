@@ -1,0 +1,30 @@
+  async enterLoginCredentials(username, password) {
+    const loginHead = await this.page.locator(this.loginHead).textContent();
+    await this.page.locator(this.username).fill(username);
+    await this.page.locator(this.password).fill(password);
+    return loginHead;
+  }
+
+
+  async enterRegisterationDetails(email, password) {
+    await this.page.waitForSelector(this.registerHead);
+    const registerHead = await this.page
+      .locator(this.registerHead)
+      .textContent();
+    await this.page.locator(this.emailAddress).fill(email);
+    await this.page.locator(this.regPassword).fill(password);
+    await this.page.waitForTimeout(2999);
+    await this.page.locator("//input[@name='register']").click();
+    await this.page.waitForTimeout(999);
+
+    return registerHead;
+  }
+
+  async clickOnLoginButton(){
+    await this.page.locator(this.loginBtn).click();
+  }
+
+  async clickOnRegisterButton(){
+    await this.page.locator("//input[@name='register']").click();
+
+  }
