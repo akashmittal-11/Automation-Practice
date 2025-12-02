@@ -139,4 +139,18 @@ test.describe("@Register Test Cases", async () => {
     const error = await myAccount.getErrorMsg();
     expect(error).toContain("Please provide a valid email address.");
   });
+
+    test("Verify that user is not able to register with existed email", async ({
+    page,
+  }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    const email = "testaccount@mailinator.com"
+    const password = "Hosting@123";
+    await myAccount.enterCredentials("Register",email,password);
+    await myAccount.clickOnButton("register");
+    const error = await myAccount.getErrorMsg();
+    expect(error).toContain("An account is already registered with your email address. Please login.");
+  });
 });
