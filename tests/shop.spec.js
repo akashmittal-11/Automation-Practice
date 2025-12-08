@@ -17,15 +17,14 @@ const shop = new Shop(page);
     const btn = await myAccount.isLogoutLinkDisplayed();
     expect(btn).toBeTruthy();
     await shop.clickOnShopLink();
-    const url = await page.url();
+    const url = page.url();
     expect(url).toContain('shop');
 })
-
 
 test('Select Product from the shop page',async({page})=>{
 const shop = new Shop(page);
     await shop.selectProduct('HTML5 Forms'); 
-    const url = await page.url();
+    const url = page.url();
 expect(url).toContain('html5-forms')
 
 })
@@ -38,9 +37,40 @@ expect(url).toContain('selenium')
 
 })
 
-test.only('Check category and product count',async({page})=>{
+test('Check category and product count',async({page})=>{
 const shop = new Shop(page);
 const productCountFromCategory = await shop.getProductsCountFromCategories('selenium');
 const productCountOnPage = await shop.getProductsCountOnPage();
 expect(productCountFromCategory).toBe(productCountOnPage);
 })
+
+test('Add Multiple Products to the cart',async({page})=>{
+    const shop = new Shop(page);
+    const productNames = ['Android Quick Start Guide','Mastering JavaScript','Selenium Ruby'];
+    const {viewBasket,found} = await shop.AddProductsToTheCart(productNames);
+    expect(viewBasket).toBe(found);
+})
+
+test('Add Single Product to the Cart',async({page})=>{
+    const shop = new Shop(page);
+    const productNames = ['Selenium Ruby'];
+    const {viewBasket,found} = await shop.AddProductsToTheCart(productNames);
+    expect(viewBasket).toBe(found);
+})
+
+test('Apply Price Range Filters',async({page})=>{
+    const shop = new Shop(page);
+    
+    await shop.updateSlider();
+    await shop.clickOnFilterButton();
+    const found = await shop.getProductPrice();
+    expect(found).toBeTruthy();
+})
+
+test.only('Sort Product Listing',async({page})=>{
+    const shop = new Shop(page);
+    
+   const found =  await shop.sortProductList();
+   expect(found).toBeTruthy();
+})
+
