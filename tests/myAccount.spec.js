@@ -72,7 +72,7 @@ test.describe("@Login Test Cases", async () => {
     expect(actualError).toContain(expectedError);
   });
 
-  test.only("Verify that user is not able to login without entering password", async ({
+  test("Verify that user is not able to login without entering password", async ({
     page,
   }) => {
     const myAccount = new MyAccount(page);
@@ -134,23 +134,156 @@ test.describe("@Register Test Cases", async () => {
     expect(URL).toContain("my-account");
     const randomString = `${Math.random().toString(36).substring(2, 10)}`;
     const pass = `Hosting@${randomString}$$`;
-    await myAccount.enterCredentials("Register with password", '',pass);
+    await myAccount.enterCredentials("Register with password", "", pass);
     await myAccount.clickOnButton("register");
     const error = await myAccount.getErrorMsg();
     expect(error).toContain("Please provide a valid email address.");
   });
 
-    test("Verify that user is not able to register with existed email", async ({
+  test("Verify that user is not able to register with existed email", async ({
     page,
   }) => {
     const myAccount = new MyAccount(page);
     const URL = await myAccount.clickOnMyAccountTab();
     expect(URL).toContain("my-account");
-    const email = "testaccount@mailinator.com"
+    const email = "testaccount@mailinator.com";
     const password = "Hosting@123";
-    await myAccount.enterCredentials("Register",email,password);
+    await myAccount.enterCredentials("Register", email, password);
     await myAccount.clickOnButton("register");
     const error = await myAccount.getErrorMsg();
-    expect(error).toContain("An account is already registered with your email address. Please login.");
+    expect(error).toContain(
+      "An account is already registered with your email address. Please login."
+    );
   });
+});
+
+test.describe("@Orders Page", async () => {
+  test("Verify that orders link is working", async ({ page }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    await myAccount.enterCredentials("Login", username, password);
+    await myAccount.clickOnButton("login");
+    const btn = await myAccount.isLogoutLinkDisplayed();
+    expect(btn).toBeTruthy();
+    const link = "Orders";
+    const pageUrl = await myAccount.clickOnSideBarLink(link);
+    expect(pageUrl).toContain("orders");
+  });
+
+  test("Verify that orders are displayed in the table", async ({ page }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    await myAccount.enterCredentials("Login", username, password);
+    await myAccount.clickOnButton("login");
+    const btn = await myAccount.isLogoutLinkDisplayed();
+    expect(btn).toBeTruthy();
+    const link = "Orders";
+    const pageUrl = await myAccount.clickOnSideBarLink(link);
+    expect(pageUrl).toContain("orders");
+    await myAccount.getOrderTable();
+  });
+
+  test("Verify that user is able to check the order details", async ({
+    page,
+  }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    await myAccount.enterCredentials("Login", username, password);
+    await myAccount.clickOnButton("login");
+    const btn = await myAccount.isLogoutLinkDisplayed();
+    expect(btn).toBeTruthy();
+    const link = "Orders";
+    const pageUrl = await myAccount.clickOnSideBarLink(link);
+    expect(pageUrl).toContain("orders");
+    await myAccount.getOrderTable();
+    const orderDate = "December 4, 2025";
+    await myAccount.clickOnViewButton(orderDate);
+  });
+
+  test("Verify that user is able to check the order from Order ID", async ({
+    page,
+  }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    await myAccount.enterCredentials("Login", username, password);
+    await myAccount.clickOnButton("login");
+    const btn = await myAccount.isLogoutLinkDisplayed();
+    expect(btn).toBeTruthy();
+    const link = "Orders";
+    const pageUrl = await myAccount.clickOnSideBarLink(link);
+    expect(pageUrl).toContain("orders");
+    await myAccount.getOrderTable();
+    const orderID = "31796";
+    const selectOrderID = `#${orderID}`;
+    await myAccount.selectOrderID(selectOrderID);
+    expect(page.url()).toContain(orderID);
+  });
+
+  test("Verify that the order price is correctly displayed on both pages", async ({
+    page,
+  }) => {
+    const myAccount = new MyAccount(page);
+    const URL = await myAccount.clickOnMyAccountTab();
+    expect(URL).toContain("my-account");
+    await myAccount.enterCredentials("Login", username, password);
+    await myAccount.clickOnButton("login");
+    const btn = await myAccount.isLogoutLinkDisplayed();
+    expect(btn).toBeTruthy();
+    const link = "Orders";
+    const pageUrl = await myAccount.clickOnSideBarLink(link);
+    expect(pageUrl).toContain("orders");
+    await myAccount.getOrderTable();
+    const orderID = "31796";
+    const selectOrderID = `#${orderID}`;
+    const productPrice = await myAccount.checkProductPriceOnOrdersPage(
+      selectOrderID
+    );
+    await myAccount.selectOrderID(selectOrderID);
+    expect(page.url()).toContain(orderID);
+    const totalPrice = await myAccount.checkProductPriceOnOrdersDetailsPage();
+    expect(productPrice).toBe(totalPrice);
+  });
+});
+
+test("Verify that Downloads link is working", async ({ page }) => {
+  const myAccount = new MyAccount(page);
+  const URL = await myAccount.clickOnMyAccountTab();
+  expect(URL).toContain("my-account");
+  await myAccount.enterCredentials("Login", username, password);
+  await myAccount.clickOnButton("login");
+  const btn = await myAccount.isLogoutLinkDisplayed();
+  expect(btn).toBeTruthy();
+  const link = "Downloads";
+  const pageUrl = await myAccount.clickOnSideBarLink(link);
+  expect(pageUrl).toContain("downloads");
+});
+
+test("Verify that Address link is working", async ({ page }) => {
+  const myAccount = new MyAccount(page);
+  const URL = await myAccount.clickOnMyAccountTab();
+  expect(URL).toContain("my-account");
+  await myAccount.enterCredentials("Login", username, password);
+  await myAccount.clickOnButton("login");
+  const btn = await myAccount.isLogoutLinkDisplayed();
+  expect(btn).toBeTruthy();
+  const link = "Addresses";
+  const pageUrl = await myAccount.clickOnSideBarLink(link);
+  expect(pageUrl).toContain("address");
+});
+
+test("Verify that Account Details link is working", async ({ page }) => {
+  const myAccount = new MyAccount(page);
+  const URL = await myAccount.clickOnMyAccountTab();
+  expect(URL).toContain("my-account");
+  await myAccount.enterCredentials("Login", username, password);
+  await myAccount.clickOnButton("login");
+  const btn = await myAccount.isLogoutLinkDisplayed();
+  expect(btn).toBeTruthy();
+  const link = "Account Details";
+  const pageUrl = await myAccount.clickOnSideBarLink(link);
+  expect(pageUrl).toContain("account");
 });

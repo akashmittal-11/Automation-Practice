@@ -6,6 +6,14 @@ exports.MyAccount = class MyAccount {
     this.inputField =
       "//div[@id='customer_login']//input[contains(@class,'woocommerce-Input')]";
     this.errorMsg = "ul[class='woocommerce-error'] li";
+    this.ordersTable = ".woocommerce-MyAccount-orders";
+    this.tableColumns = "thead th";
+    this.tableRows = "tbody tr";
+    this.viewBtn = "//a[text()='View']";
+    this.orderIDs = "tbody tr td[class='order-number'] a";
+    this.productPrice = ".woocommerce-Price-amount";
+    this.orderDetailsTable = ".shop_table.order_details";
+    this.orderDetailsRows = "tfoot";
   }
 
   async clickOnMyAccountTab() {
@@ -67,5 +75,90 @@ exports.MyAccount = class MyAccount {
     await this.page.waitForSelector(this.errorMsg);
     const error = await this.page.locator(this.errorMsg).textContent();
     return error;
+  }
+
+  async clickOnSideBarLink(linkName) {
+    const link = `//a[normalize-space()='${linkName}']`;
+    await this.page.waitForSelector(link);
+    await this.page.locator(link).click();
+    return await this.page.url();
+  }
+
+  async getOrderTable() {
+    await this.page.waitForSelector(this.ordersTable);
+
+    const table = await this.page.locator(this.ordersTable);
+    const rows = await table.locator(this.tableRows);
+    const columns = await table.locator(this.tableColumns);
+    const rowsCount = await rows.count();
+    const columnCount = await columns.count();
+    console.log(
+      "Number of columns are ",
+      columnCount,
+      "and number of rows are ",
+      rowsCount
+    );
+  }
+
+  async clickOnViewButton(orderDate) {
+    await this.page.waitForSelector(this.ordersTable);
+
+    const table = await this.page.locator(this.ordersTable);
+    const rows = await table.locator(this.tableRows);
+
+    const matchedRow = rows.filter({
+      has: await this.page.locator("td"),
+      hasText: orderDate,
+    });
+
+    await matchedRow.locator(this.viewBtn).nth(0).click();
+    await this.page.waitForTimeout(2999);
+  }
+
+  async selectOrderID(orderID) {
+    await this.page.waitForSelector(this.ordersTable);
+
+    const IDs = await this.page.$$(this.orderIDs);
+
+    for (let ID of IDs) {
+      const order = await ID.textContent();
+      this.order = order.trim();
+
+      if (this.order == orderID) {
+        await ID.click();
+      }
+    }
+  }
+
+  async checkProductPriceOnOrdersPage(orderID) {
+    await this.page.waitForSelector(this.ordersTable);
+
+    const table = await this.page.locator(this.ordersTable);
+    const rows = await table.locator(this.tableRows);
+
+    const matchedRow = rows.filter({
+      has: await this.page.locator("td"),
+      hasText: orderID,
+    });
+
+    const price = await matchedRow.locator(this.productPrice).textContent();
+    console.log(`Price of the product of ${orderID} is ${price}`);
+    await this.page.waitForTimeout(2999);
+    return price;
+  }
+
+  async checkProductPriceOnOrdersDetailsPage() {
+    const matchedRow = this.page.locator(
+      "//tr[th[normalize-space()='Total:']]"
+    );
+
+    console.log("count of matched row:", await matchedRow.count());
+    const totalPrice = await matchedRow.locator("td").textContent();
+
+    this.totalPrice = totalPrice.trim();
+
+    console.log("Total Price is:", this.totalPrice);
+
+    return this.totalPrice;
   }
 };
