@@ -1,8 +1,8 @@
 {
-  "url":"https://practice.automationtesting.in/",
-  "username":"testaccount2",
-  "password":"Hosting@123",
-  "email":"testuser@mailinator.com",
+  "url": "https://practice.automationtesting.in/",
+  "username": "testaccount2",
+  "password": "Hosting@123",
+  "email": "testuser@mailinator.com",
   "name": "automation-practice-site",
   "version": "1.0.0",
   "main": "index.js",
@@ -13,7 +13,8 @@
   "description": "",
   "devDependencies": {
     "@playwright/test": "^1.57.0",
-    "@types/node": "^24.10.1"
+    "@types/node": "^24.10.1",
+    "allure-playwright": "^3.4.3"
   },
   "dependencies": {
     "properties-reader": "^2.3.0"

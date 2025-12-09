@@ -28,3 +28,71 @@
     await this.page.locator("//input[@name='register']").click();
 
   }
+
+
+
+
+
+  ALLURE REPORTERS
+  
+-- install "allure-playwright" in the module
+
+  npm i -D @playwright/test allure-playwright
+
+-- install allure command line
+
+  npm install -g allure-commandline --save-dev
+
+-- update the config file
+
+reporter: [['allure-playright', {outputFolder:'allure-reporter'}]],
+
+-- Run the test
+
+npx playwright test myaccount.spec.js
+
+-- Generate the allure report
+
+allure generate allure-results -o allure-report --clean
+
+-- open allure report
+
+allure open allure-report
+
+
+
+Retries ( Re-run the failed test )
+
+Update the config file with
+
+retries:1
+
+or
+
+npx playwright test test.spec.js --retries=1
+
+
+
+
+TRACE VIEWER
+
+Update the config file
+
+  use: {
+    trace: 'on',
+  }
+
+--run the test 
+npx playwright test test.spec.js
+
+-- trace report will be generate in the project 'trace.zip'
+
+-- open the zip file using command
+
+npx playwright show-trace 'path of zip file'
+
+
+
+
+
+

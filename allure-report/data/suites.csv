@@ -1,0 +1,7 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","8262","Login with valid credentials","chromium","Tue Dec 09 11:26:38 IST 2025","passed","Tue Dec 09 11:26:46 IST 2025","@Login Test Cases","myAccount.spec.js","",""
+"","7461","Verify that user is not able to login with invalid password","chromium","Tue Dec 09 11:26:38 IST 2025","passed","Tue Dec 09 11:26:45 IST 2025","@Login Test Cases","myAccount.spec.js","",""
+"","7945","Verify that user is not able to login with invalid credentials","chromium","Tue Dec 09 11:26:38 IST 2025","passed","Tue Dec 09 11:26:46 IST 2025","@Login Test Cases","myAccount.spec.js","",""
+"","3475","Verify that user is not able to login without entering email","chromium","Tue Dec 09 11:26:46 IST 2025","passed","Tue Dec 09 11:26:49 IST 2025","@Login Test Cases","myAccount.spec.js","",""
+"","3457","Verify that user is not able to login without entering password","chromium","Tue Dec 09 11:26:46 IST 2025","passed","Tue Dec 09 11:26:50 IST 2025","@Login Test Cases","myAccount.spec.js","",""
+"","7886","Verify that user is not able to login without entering credentials","chromium","Tue Dec 09 11:26:38 IST 2025","passed","Tue Dec 09 11:26:46 IST 2025","@Login Test Cases","myAccount.spec.js","",""
